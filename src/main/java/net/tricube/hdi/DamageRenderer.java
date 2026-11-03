@@ -1,5 +1,7 @@
 package net.tricube.hdi;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -40,6 +42,8 @@ public class DamageRenderer {
 
 
     public static void renderDamageIndicator(LivingEntity entity, float damage, boolean isCritical) {
+		LocalPlayer self = Minecraft.getInstance().player;
+		if(Config.disableSelf.get() && entity == self) return;
         if(!Config.damageEnable.get()) return;
         if(!Config.enableIndicator.get()) return;
         String result;
@@ -79,6 +83,8 @@ public class DamageRenderer {
     }
 
     public static void renderHealingIndicator(Entity entity, float heal) {
+		LocalPlayer self = Minecraft.getInstance().player;
+		if(Config.disableSelf.get() && entity == self) return;
         if(!Config.healEnable.get()) return;
         if(!Config.enableIndicator.get()) return;
 

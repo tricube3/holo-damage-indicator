@@ -74,26 +74,27 @@ public class DamageTracker {
 
                 if (rawDamage > 0) {
                     damageToShow = rawDamage;
-                    switch(Config.damageSource.get()){
-                        case ALL:
-                            DamageRenderer.renderDamageIndicator(entity, rawDamage, isCritical);
-                            break;
-                        case PLAYER:
-                            if(lastDamageSource != null ) {
-                                if (lastDamageSource.getEntity() instanceof Player) {
-                                    DamageRenderer.renderDamageIndicator(entity, rawDamage, isCritical);
-                                }
-                            }
-                            break;
-                        case SELF:
-                            if(lastDamageSource != null ){
-                                if(lastDamageSource.getEntity() instanceof LocalPlayer){
-                                    DamageRenderer.renderDamageIndicator(entity, rawDamage, isCritical);
-                                }
 
-                            }
-                            break;
-                    }
+						switch(Config.damageSource.get()){
+							case ALL:
+								DamageRenderer.renderDamageIndicator(entity, rawDamage, isCritical);
+								break;
+							case PLAYER:
+								if(lastDamageSource != null ) {
+									if (lastDamageSource.getEntity() instanceof Player) {
+										DamageRenderer.renderDamageIndicator(entity, rawDamage, isCritical);
+									}
+								}
+								break;
+							case SELF:
+								if(lastDamageSource != null ){
+									if(lastDamageSource.getEntity() instanceof LocalPlayer){
+										DamageRenderer.renderDamageIndicator(entity, rawDamage, isCritical);
+									}
+
+								}
+								break;
+						}
                 }
                 clearAllCriticalHits();
                 showTicks = 40;

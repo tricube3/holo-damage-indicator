@@ -1,1 +1,1 @@
-mixin crash hotfix
+fixed animation config crash

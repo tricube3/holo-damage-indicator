@@ -16,10 +16,6 @@ public abstract class EntityHealthMixin {
     @Inject(method = "baseTick", at = @At("HEAD"))
     private void onBaseTick(CallbackInfo ci) {
         LivingEntity entity = (LivingEntity)(Object)this;
-        if(Config.disableSelf.get() && entity instanceof LocalPlayer){
-        }
-        else{
-            DamageTracker.updateEntity(entity);
-        }
+		DamageTracker.updateEntity(entity);
     }
 }
