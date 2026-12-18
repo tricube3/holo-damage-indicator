@@ -4,6 +4,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
@@ -58,7 +59,6 @@ public class DamageTracker {
 
         boolean update(LivingEntity entity) {
             lastSeenTick = getCurrentTick();
-
             boolean isAlive = entity.isAlive();
             float currentHealth = entity.getHealth();
             float maxHealth = entity.getMaxHealth();
@@ -87,11 +87,11 @@ public class DamageTracker {
 								}
 								break;
 							case SELF:
-								if(lastDamageSource != null ){
-									if(lastDamageSource.getEntity() instanceof LocalPlayer){
+								if (lastDamageSource != null && CLIENT.player != null) {
+									Entity causing = lastDamageSource.getEntity();
+									if (causing != null && causing.getUUID().equals(CLIENT.player.getUUID())) {
 										DamageRenderer.renderDamageIndicator(entity, rawDamage, isCritical);
 									}
-
 								}
 								break;
 						}
